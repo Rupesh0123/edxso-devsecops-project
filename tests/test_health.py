@@ -13,3 +13,6 @@ def test_health():
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "healthy"
+def test_jobs_requires_authentication():
+    response = client.get("/api/jobs/test-job-id")
+    assert response.status_code == 401

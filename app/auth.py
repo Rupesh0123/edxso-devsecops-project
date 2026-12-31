@@ -1,7 +1,8 @@
 import os
 from datetime import datetime, timedelta, timezone
 
-from jose import jwt, JWTError
+import jwt
+from jwt.exceptions import InvalidTokenError
 from pwdlib import PasswordHash
 
 SECRET_KEY = os.environ["SECRET_KEY"]
@@ -40,5 +41,5 @@ def decode_access_token(token: str):
             algorithms=[ALGORITHM]
         )
         return payload.get("sub")
-    except JWTError:
+    except InvalidTokenError:
         return None

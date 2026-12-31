@@ -1,0 +1,16 @@
+# Assignment Evidence
+
+This folder contains screenshots demonstrating the implementation and testing of the EDXSO DevSecOps assignment.
+
+## Evidence
+
+1. AWS EC2 instance and deployment
+2. Docker containers and service health
+3. API health and application testing
+4. Prometheus monitoring targets
+5. Prometheus alert firing and recovery
+6. Load testing results
+7. GitHub Actions security scans
+8. Automated test results
+
+Screenshots are provided as implementation evidence.

@@ -1,0 +1,27 @@
+groups:
+  - name: edxso-alerts
+    rules:
+      - alert: ApplicationDown
+        expr: up{job="fastapi"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "FastAPI application is down"
+          description: "Prometheus cannot reach FastAPI."
+
+      - alert: HighRequestRate
+        expr: rate(http_requests_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API request rate"
+
+      - alert: HighHTTPErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) > 1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High HTTP 5xx error rate"

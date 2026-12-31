@@ -1,3 +1,4 @@
+
 services:
   app:
     build: .
@@ -41,6 +42,7 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
+
   worker:
     build: .
     container_name: edxso-worker
@@ -48,9 +50,27 @@ services:
     env_file:
       - .env
     depends_on:
+      db:
+        condition: service_healthy
       redis:
         condition: service_healthy
     restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: edxso-prometheus
+    volumes:
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - app
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   redis_data:
+

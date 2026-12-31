@@ -1,6 +1,7 @@
 import uuid
 
 from fastapi import FastAPI, Depends, HTTPException
+from prometheus_fastapi_instrumentator import Instrumentator
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from sqlalchemy import select
@@ -22,6 +23,9 @@ app = FastAPI(
     description="DevSecOps assignment application",
     version="1.0.0"
 )
+
+
+Instrumentator().instrument(app).expose(app)
 
 security = HTTPBearer()
 
